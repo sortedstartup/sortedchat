@@ -190,8 +190,13 @@ func (s *ChatService) Chat(ctx context.Context, userID string, req *pb.ChatReque
 	}
 
 	provider := req.GetProvider()
+	providerSettings, err := s.settingsManager.GetProviderSetting(provider)
+	if err != nil && provider != LOCAL_PROVIDER {
+		slog.Error("service:Chat", "error", "failed to get provider settings", "error", err, "provider", provider)
+		return fmt.Errorf("failed to get provider settings")
+	}
+
 	if provider != LOCAL_PROVIDER {
-		providerSettings, err := s.settingsManager.GetProviderSetting(provider)
 		if providerSettings == nil || providerSettings.ApiKey == "" {
 
 			slog.Error("service:Chat", "error", "API key not set for provider", "provider", provider)
@@ -205,11 +210,6 @@ func (s *ChatService) Chat(ctx context.Context, userID string, req *pb.ChatReque
 			})
 			return fmt.Errorf("API key not configured for provider %s, Please configure it in the models page", provider)
 		}
-		if err != nil {
-			slog.Error("service:Chat", "error", "failed to get provider settings", "error", err, "provider", provider)
-			return fmt.Errorf("failed to get provider settings")
-		}
-
 	}
 
 	chatId := req.ChatId
@@ -369,7 +369,7 @@ func (s *ChatService) Chat(ctx context.Context, userID string, req *pb.ChatReque
 	}
 
 	// Always use single method - pass empty string for contentImage when no images
-	requestMessageId, err = s.dao.AddChatMessage(userID, chatId, "user", string(textContentJSON), imageContentJSON, model, 0, 0, 0, referencesJSON, ragEnabled)
+	requestMessageId, err = s.dao.AddChatMessage(userID, chatId, "user", string(textContentJSON), imageContentJSON, model, 0, 0, 0, referencesJSON, "", ragEnabled)
 
 	if err != nil {
 		slog.Error("service:Chat", "error", "failed to insert user message", "error", err, "chatId", chatId, "userID", userID, "projectID", projectID)
@@ -472,6 +472,38 @@ func (s *ChatService) Chat(ctx context.Context, userID string, req *pb.ChatReque
 		Content: currentMessageContent,
 	})
 
+	// We are not allowing images in agentic chat for now because sortedagents does
+	// not support multi-modal input yet.
+	if !hasImages && capabilities.GetSupportToolCalling() && providerSettings != nil && strings.TrimSpace(providerSettings.ApiUrl) != "" {
+		webSearchSettings, err := s.getWebSearchSettings()
+		if err != nil {
+			slog.Error("service:Chat", "message", "failed to load websearch settings", "error", err)
+		} else if strings.TrimSpace(webSearchSettings.APIKey) != "" {
+			err := s.runAgenticChat(
+				ctx,
+				chatId,
+				userID,
+				projectID,
+				model,
+				currentMessageContent,
+				history,
+				ragChunks,
+				ragEnabled,
+				providerSettings,
+				stream,
+			)
+			if err == nil {
+				return nil
+			}
+
+			stream(&pb.ChatResponse{
+				Response: &pb.ChatResponse_Progress{Progress: &pb.ChatProgress{State: pb.ChatProgress_SENDING_REQUEST_TO_LLM, Message: "Agentic chat failed, falling back to direct LLM call"}},
+			})
+
+			slog.Warn("service:Chat", "message", "agentic chat failed, falling back to direct llm call", "error", err, "chatId", chatId, "userID", userID, "projectID", projectID)
+		}
+	}
+
 	llmReq := types.ChatCompletionRequest{
 		Model:    model,
 		Messages: messages,
@@ -527,7 +559,7 @@ func (s *ChatService) Chat(ctx context.Context, userID string, req *pb.ChatReque
 				slog.Warn("service:Chat", "message", "cachedTokens > inputTokens, setting non-cached input tokens to 0", "inputTokens", inputTokens, "cachedTokens", cachedTokens, "chatId", chatId, "userID", userID, "projectID", projectID)
 				nonCachedInputTokens = 0
 			}
-			_, err := s.dao.AddChatMessageWithTokens(userID, chatId, "assistant", assistantText, "", model, nonCachedInputTokens, outputTokens, cachedTokens, partialReferencesJSON, ragEnabled)
+			_, err := s.dao.AddChatMessageWithTokenCount(userID, chatId, "assistant", assistantText, "", model, nonCachedInputTokens, outputTokens, cachedTokens, 0, partialReferencesJSON, "", ragEnabled)
 			if err != nil {
 				slog.Error("service:Chat", "message", "failed to save partial assistant message", "error", err, "chatId", chatId, "userID", userID, "projectID", projectID)
 			}
@@ -619,10 +651,19 @@ func (s *ChatService) Chat(ctx context.Context, userID string, req *pb.ChatReque
 			nonCachedInputTokens = 0
 		}
 		// TODO : scope for optimization, can be 1 sql call internally
-		daoSummary, err := s.dao.AddChatMessageWithTokens(userID, chatId, "assistant", assistantText, "", model, nonCachedInputTokens, outputTokens, cachedTokens, finalReferencesJSON, ragEnabled)
+		daoSummary, err := s.dao.AddChatMessageWithTokenCount(userID, chatId, "assistant", assistantText, "", model, nonCachedInputTokens, outputTokens, cachedTokens, 0, finalReferencesJSON, "", ragEnabled)
 		if err != nil {
 			slog.Error("service:Chat", "message", "failed to insert assistant message", "error", err, "chatId", chatId, "userID", userID, "projectID", projectID)
 		} else {
+			var metadata *ChatMessageMetadata
+			if strings.TrimSpace(daoSummary.Metadata) != "" {
+				metadata = &ChatMessageMetadata{}
+				if err := json.Unmarshal([]byte(daoSummary.Metadata), metadata); err != nil {
+					slog.Error("service:Chat", "message", "failed to parse assistant metadata", "error", err, "chatId", chatId, "userID", userID, "projectID", projectID)
+					metadata = nil
+				}
+			}
+
 			pbSummary := &pb.ResponseSummary{
 				MessageId:    daoSummary.MessageId,
 				Model:        model,
@@ -630,6 +671,7 @@ func (s *ChatService) Chat(ctx context.Context, userID string, req *pb.ChatReque
 				OutputTokens: int32(daoSummary.OutputTokenCount),
 				CachedTokens: int32(daoSummary.CachedTokenCount),
 				Cost:         float32(daoSummary.Cost),
+				Metadata:     metadata.ToProto(),
 			}
 			if err := stream(&pb.ChatResponse{Response: &pb.ChatResponse_Summary{Summary: pbSummary}}); err != nil {
 				slog.Error("service:Chat", "message", "failed to send message summary", "error", err, "chatId", chatId, "userID", userID, "projectID", projectID)
@@ -782,6 +824,15 @@ func (s *ChatService) GetHistory(ctx context.Context, userID string, chatId stri
 
 	var pbMessages []*pb.ChatMessage
 	for _, m := range messages {
+		var metadata *ChatMessageMetadata
+		if strings.TrimSpace(m.Metadata) != "" {
+			metadata = &ChatMessageMetadata{}
+			if err := json.Unmarshal([]byte(m.Metadata), metadata); err != nil {
+				slog.Error("service:GetHistory", "message", "failed to parse assistant metadata", "error", err, "messageId", m.Id)
+				metadata = nil
+			}
+		}
+
 		pbMessage := &pb.ChatMessage{
 			Role:         m.Role,
 			Content:      m.Content, // Plain text fallback
@@ -792,6 +843,7 @@ func (s *ChatService) GetHistory(ctx context.Context, userID string, chatId stri
 			OutputTokens: int32(m.OutputTokenCount),
 			CachedTokens: int32(m.CachedTokenCount),
 			Cost:         float32(m.Cost),
+			Metadata:     metadata.ToProto(),
 		}
 
 		// Reconstruct full message content from separated text and image content
@@ -1338,6 +1390,8 @@ func (s *ChatService) EmbeddingSubscriber() {
 // createRAGDocumentJSONFromChunks converts RAG chunks to the requested JSON structure
 func (s *ChatService) createRAGDocumentJSONFromChunks(ragChunks []rag.Result) []RAGDocumentJSON {
 	slog.Info("service:createRAGDocumentJSONFromChunks", "ChunksCount", len(ragChunks))
+	// - We group retrieved chunks by document before saving references on a message.
+	// - Example: chunk1/docA, chunk2/docA, chunk3/docB becomes docA with 2 chunks and docB with 1 chunk.
 	// Group chunks by document ID
 	docChunksMap := make(map[string][]RAGDocumentChunk)
 

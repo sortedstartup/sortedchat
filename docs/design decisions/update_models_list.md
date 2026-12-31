@@ -8,7 +8,7 @@ To update the models list, we have to add a new seed migration and run the serve
 
 ## Solution
 
-We host `models.json` on GitHub.
+SortedChat fetches [`models/models.json`](../../models/models.json) from the `main` branch of this repository on GitHub.
 
 ``` 
 {
@@ -19,7 +19,7 @@ We host `models.json` on GitHub.
 }
 ```
 
-We also have a `models_version.json` file.
+It also fetches [`models/models_version.json`](../../models/models_version.json) from the same branch.
 
 ```
 {

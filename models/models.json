@@ -160,6 +160,45 @@
       "description": "High-volume focused tasks. Above 272000 input tokens, the whole request uses 0.2/0.75/0.02 USD per million input/output/cache-read tokens."
     },
     {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "url": "https://api.openai.com/v1/responses",
+      "provider": "openai",
+      "input_token_cost": 2,
+      "output_token_cost": 10,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.1,
+      "model_info": {
+        "context_window": "1050000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "Complex coding, computer use and professional work. Above 272000 input tokens, the whole request uses 4/15/0.2 USD per million input/output/cache-read tokens."
+    }
+    {
       "id": "gemini-4-carbon",
       "name": "Gemini Carbon",
       "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",

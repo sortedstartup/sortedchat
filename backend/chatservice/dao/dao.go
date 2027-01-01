@@ -1,6 +1,8 @@
 package dao
 
 import (
+	"context"
+
 	proto "sortedstartup/chatservice/proto"
 )
 
@@ -56,7 +58,7 @@ type DAO interface {
 	IsProjectNameExists(userID string, projectId string, name string) (bool, error)
 	UpsertModel(modelID string, name string, url string, provider string, inputTokenCost float64, outputTokenCost float64, cachedTokenCost float64, isEmbeddingModel bool) error
 	GetModelCatalogVersion() (*ModelCatalogVersion, error)
-	UpsertHostedModel(model HostedModel, version ModelCatalogVersion) error
+	UpsertHostedModels(ctx context.Context, models []HostedModel, version ModelCatalogVersion) error
 }
 
 type SettingsDAO interface {

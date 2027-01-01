@@ -1889,6 +1889,7 @@ func (s *ChatService) UpdateModelsList(ctx context.Context) error {
 		ModelRevisionVersion: remoteVersion.ModelRevisionVersion,
 	}
 
+	models := make([]dao.HostedModel, 0, len(manifest.Models))
 	for _, model := range manifest.Models {
 		if strings.TrimSpace(model.ID) == "" {
 			slog.Warn("service:UpdateModelsList", "message", "skipping hosted model with empty id")
@@ -1898,14 +1899,14 @@ func (s *ChatService) UpdateModelsList(ctx context.Context) error {
 		if strings.TrimSpace(model.Name) == "" {
 			model.Name = model.ID
 		}
-
-		if err := s.dao.UpsertHostedModel(model, version); err != nil {
-			slog.Error("service:UpdateModelsList", "message", "failed to upsert hosted model", "error", err, "modelID", model.ID)
-			return fmt.Errorf("failed to update models list")
-		}
+		models = append(models, model)
+	}
+	if err := s.dao.UpsertHostedModels(ctx, models, version); err != nil {
+		slog.Error("service:UpdateModelsList", "message", "failed to upsert hosted models", "error", err)
+		return fmt.Errorf("failed to update models list")
 	}
 
-	slog.Info("service:UpdateModelsList", "message", "hosted model sync completed successfully", "modelCount", len(manifest.Models), "modelRevisionVersion", remoteVersion.ModelRevisionVersion)
+	slog.Info("service:UpdateModelsList", "message", "hosted model sync completed successfully", "modelCount", len(models), "modelRevisionVersion", remoteVersion.ModelRevisionVersion)
 
 	return nil
 }

@@ -305,3 +305,36 @@ func TestAddChatMessageWithTokens(t *testing.T) {
 		})
 	}
 }
+
+func TestUpsertHostedModelsRollsBackOnFailure(t *testing.T) {
+	d := SetupSQLiteInMemoryTestDB(t)
+	defer d.db.Close()
+	models := []HostedModel{{ID: "test-first", Name: "First"}, {ID: "test-second", Name: "Second"}}
+	version := ModelCatalogVersion{JSONSchemaVersion: "1", ModelRevisionVersion: "test-revision"}
+	_, err := d.db.Exec(`CREATE TRIGGER fail_second BEFORE INSERT ON shared_models_metadata
+ WHEN NEW.id = 'test-second' BEGIN SELECT RAISE(ABORT, 'second write failed'); END`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := d.UpsertHostedModels(t.Context(), models, version); err == nil || !strings.Contains(err.Error(), "second write failed") {
+		t.Fatalf("expected failure on second model, got %v", err)
+	}
+	checkCount := func(want int) {
+		t.Helper()
+		var count int
+		if err := d.db.Get(&count, "SELECT COUNT(*) FROM shared_models_metadata WHERE model_revision_version = ?", version.ModelRevisionVersion); err != nil {
+			t.Fatal(err)
+		}
+		if count != want {
+			t.Fatalf("got %d rows with new revision, want %d", count, want)
+		}
+	}
+	checkCount(0)
+	if _, err := d.db.Exec("DROP TRIGGER fail_second"); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.UpsertHostedModels(t.Context(), models, version); err != nil {
+		t.Fatal(err)
+	}
+	checkCount(2)
+}

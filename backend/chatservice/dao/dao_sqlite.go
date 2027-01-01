@@ -1,6 +1,7 @@
 package dao
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"fmt"
@@ -793,13 +794,8 @@ func (s *SQLiteDAO) GetModelCatalogVersion() (*ModelCatalogVersion, error) {
 	}, nil
 }
 
-func (s *SQLiteDAO) UpsertHostedModel(model HostedModel, version ModelCatalogVersion) error {
-	isEnabled := true
-	if model.IsEnabled != nil {
-		isEnabled = *model.IsEnabled
-	}
-
-	_, err := s.db.Exec(`
+func (s *SQLiteDAO) UpsertHostedModels(ctx context.Context, models []HostedModel, version ModelCatalogVersion) error {
+	const query = `
 		INSERT INTO shared_models_metadata (
 			id, name, url, provider, input_token_cost, output_token_cost, cached_token_cost,
 			is_embedding_model, is_downloadable, capabilities, is_enabled, model_info,
@@ -822,31 +818,44 @@ func (s *SQLiteDAO) UpsertHostedModel(model HostedModel, version ModelCatalogVer
 			description = excluded.description,
 			json_schema_version = excluded.json_schema_version,
 			model_revision_version = excluded.model_revision_version
-	`,
-		model.ID,
-		model.Name,
-		model.URL,
-		model.Provider,
-		model.InputTokenCost,
-		model.OutputTokenCost,
-		model.CachedTokenCost,
-		model.IsEmbeddingModel,
-		model.IsDownloadable,
-		defaultJSONObjectBytes(model.Capabilities),
-		isEnabled,
-		defaultJSONObjectBytes(model.ModelInfo),
-		model.CreatorName,
-		model.ModifiedBy,
-		model.Description,
-		version.JSONSchemaVersion,
-		version.ModelRevisionVersion,
-	)
-	if err != nil {
-		slog.Error("dao_sqlite:UpsertHostedModel", "message", "failed to upsert hosted model", "error", err, "modelID", model.ID)
-		return fmt.Errorf("failed to upsert hosted model")
-	}
+	`
+	return upsertHostedModels(ctx, s.db.DB, query, models, version)
+}
 
-	return nil
+// Commit all rows together because any one row can determine the catalog version.
+func upsertHostedModels(ctx context.Context, db *sql.DB, query string, models []HostedModel, version ModelCatalogVersion) error {
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+
+	for _, model := range models {
+		isEnabled := model.IsEnabled == nil || *model.IsEnabled
+		_, err := tx.ExecContext(ctx, query,
+			model.ID,
+			model.Name,
+			model.URL,
+			model.Provider,
+			model.InputTokenCost,
+			model.OutputTokenCost,
+			model.CachedTokenCost,
+			model.IsEmbeddingModel,
+			model.IsDownloadable,
+			defaultJSONObjectBytes(model.Capabilities),
+			isEnabled,
+			defaultJSONObjectBytes(model.ModelInfo),
+			model.CreatorName,
+			model.ModifiedBy,
+			model.Description,
+			version.JSONSchemaVersion,
+			version.ModelRevisionVersion,
+		)
+		if err != nil {
+			return fmt.Errorf("upsert hosted model %q: %w", model.ID, err)
+		}
+	}
+	return tx.Commit()
 }
 
 func (s *SQLiteDAO) RenameProject(userID string, projectId string, name string) error {

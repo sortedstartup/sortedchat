@@ -1,6 +1,7 @@
 package dao
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -973,13 +974,8 @@ func (p *PostgresDAO) GetModelCatalogVersion() (*ModelCatalogVersion, error) {
 	}, nil
 }
 
-func (p *PostgresDAO) UpsertHostedModel(model HostedModel, version ModelCatalogVersion) error {
-	isEnabled := true
-	if model.IsEnabled != nil {
-		isEnabled = *model.IsEnabled
-	}
-
-	_, err := p.db.Exec(`
+func (p *PostgresDAO) UpsertHostedModels(ctx context.Context, models []HostedModel, version ModelCatalogVersion) error {
+	const query = `
 		INSERT INTO shared_models_metadata (
 			id, name, url, provider, input_token_cost, output_token_cost, cached_token_cost,
 			is_embedding_model, is_downloadable, capabilities, is_enabled, model_info,
@@ -1002,31 +998,8 @@ func (p *PostgresDAO) UpsertHostedModel(model HostedModel, version ModelCatalogV
 			description = excluded.description,
 			json_schema_version = excluded.json_schema_version,
 			model_revision_version = excluded.model_revision_version
-	`,
-		model.ID,
-		model.Name,
-		model.URL,
-		model.Provider,
-		model.InputTokenCost,
-		model.OutputTokenCost,
-		model.CachedTokenCost,
-		model.IsEmbeddingModel,
-		model.IsDownloadable,
-		defaultJSONObjectBytes(model.Capabilities),
-		isEnabled,
-		defaultJSONObjectBytes(model.ModelInfo),
-		model.CreatorName,
-		model.ModifiedBy,
-		model.Description,
-		version.JSONSchemaVersion,
-		version.ModelRevisionVersion,
-	)
-	if err != nil {
-		slog.Error("dao_postgres:UpsertHostedModel", "message", "failed to upsert hosted model", "error", err, "modelID", model.ID)
-		return fmt.Errorf("failed to upsert hosted model")
-	}
-
-	return nil
+	`
+	return upsertHostedModels(ctx, p.db.DB, query, models, version)
 }
 
 func defaultJSONObjectBytes(value []byte) string {

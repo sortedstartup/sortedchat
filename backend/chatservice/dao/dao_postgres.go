@@ -1006,10 +1006,11 @@ func (p *PostgresDAO) UpsertHostedModels(ctx context.Context, models []HostedMod
 }
 
 func defaultJSONObjectBytes(value []byte) string {
-	if strings.TrimSpace(string(value)) == "" {
+	s := string(value)
+	if strings.TrimSpace(s) == "" {
 		return "{}"
 	}
-	return string(value)
+	return s
 }
 
 func (p *PostgresDAO) RenameProject(userID string, projectId string, name string) error {

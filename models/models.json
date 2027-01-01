@@ -197,7 +197,7 @@
       "creator_name": "OpenAI",
       "modified_by": "",
       "description": "Complex coding, computer use and professional work. Above 272000 input tokens, the whole request uses 4/15/0.2 USD per million input/output/cache-read tokens."
-    }
+    },
     {
       "id": "gemini-4-carbon",
       "name": "Gemini Carbon",

@@ -68,8 +68,8 @@ const MIN_CHAT_NAME_LENGTH = 1
 const LOCAL_PROVIDER = constants.LOCAL_PROVIDER
 
 const (
-	hostedModelsCatalogURL    = "https://raw.githubusercontent.com/sortedstartup/sortedchat/main/models/models.json"
-	hostedModelsVersionURL    = "https://raw.githubusercontent.com/sortedstartup/sortedchat/main/models/models_version.json"
+	hostedModelsCatalogURL    = "https://github.com/sortedstartup/sortedchat/blob/hosted-models-list/models/models.json"
+	hostedModelsVersionURL    = "https://github.com/sortedstartup/sortedchat/blob/hosted-models-list/models/models_version.json"
 	hostedModelsHTTPTimeout   = 15 * time.Second
 	supportedModelsJSONSchema = "v1"
 )

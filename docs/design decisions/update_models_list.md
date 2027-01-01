@@ -1,46 +1,42 @@
 # Update Models List
 
-Until now, the models list has been coming from the `shared_models_metadata` table. We were seeding the models list into this table.
-
 ## Problem
 
-To update the models list, we have to add a new seed migration and run the server again to update the local database.
+Previously, updating the model catalog required a new seed migration and a server restart. SortedChat can now sync the catalog from the `main` branch of this repository.
 
-## Solution
+## Versioning
 
-SortedChat fetches [`models/models.json`](../../models/models.json) from the `main` branch of this repository on GitHub.
+Whenever you change [`models/models.json`](../../models/models.json), bump `model_revision_version` in [`models/models_version.json`](../../models/models_version.json) in the same commit. Clients that already have the published revision skip the catalog download.
 
-``` 
-{
-  "metadata": {
-    "json_schema_version": "v1"
-  },
-  "models_list": [{}, {}]
-}
-```
-
-It also fetches [`models/models_version.json`](../../models/models_version.json) from the same branch.
-
-```
+```json
 {
   "json_schema_version": "v1",
-  "model_revision_version": "20260522.2"
+  "model_revision_version": "20270101.01"
 }
 ```
 
-The update flow is:
+### Catalog revision
 
-- `remote(model_revision_version) != local(model_revision_version)` and `remote(json_schema_version) == local(json_schema_version)`: fetch `models.json` and update the local database.
-- `remote(model_revision_version) == local(model_revision_version)` and `remote(json_schema_version) == local(json_schema_version)`: do not fetch, because the local models list is already up to date.
-- `remote(model_revision_version) != local(model_revision_version)` and `remote(json_schema_version) != local(json_schema_version)`: update SortedChat, because of json_schema_version mismatch
+Keep `model_revision_version` as a quoted string in `YYYYMMDD.revision` format. Use the publication date and start each day's revisions at `01`.
 
-### Desktop App
+| Catalog change | Example revision |
+| --- | --- |
+| First update on January 1, 2027 | `"20270101.01"` |
+| Second update that day | `"20270101.02"` |
+| Tenth update that day | `"20270101.10"` |
+| First update on January 2, 2027 | `"20270102.01"` |
 
-On service layer initialization, we perform the steps above. So whenever a user starts the desktop app, if there is a version mismatch, the models list is automatically updated.
+SQLite and PostgreSQL select the latest local revision by sorting the date and revision number numerically. For example, `20270101.10` comes after `20270101.2`. The sync check compares revision strings, so `20270101.2` and `20270101.02` trigger a sync even though they sort equally.
 
-### Web-App
+### JSON schema version
 
-For users who have deployed SortedChat:
+Keep `json_schema_version` at `v1` for routine changes such as adding a model or updating prices. For an incompatible format change, update the supported schema in SortedChat and keep `json_schema_version` in `models_version.json` aligned with `metadata.json_schema_version` in `models.json`.
 
-- We added a new RPC to update the local models list.
-- They can navigate to the Settings page and update the local models list from there.
+## How sync works
+
+SortedChat checks for updates in the background when the chat service starts. Users can also select **Settings → Sync Models List** to run the check manually.
+
+1. Read the latest local version from `shared_models_metadata` and fetch `models_version.json` from GitHub.
+2. If the remote schema is unsupported or conflicts with a nonempty local schema version, stop and prompt the user to update SortedChat.
+3. If the local and remote revisions match, skip the download. If the local version is missing or the revisions differ, fetch `models.json` and verify its schema.
+4. Insert or update the models and their version fields in one transaction. If any write fails, the entire transaction rolls back so the next sync can retry.

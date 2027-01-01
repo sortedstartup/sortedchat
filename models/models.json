@@ -1,0 +1,1140 @@
+{
+  "metadata": {
+    "json_schema_version": "v1"
+  },
+  "models_list": [
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "url": "https://api.openai.com/v1/responses",
+      "provider": "openai",
+      "input_token_cost": 8,
+      "output_token_cost": 40,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.4,
+      "model_info": {
+        "context_window": "1050000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "Complex reasoning and coding. Audio input is native. Video requires a tool. Above 272000 input tokens, the whole request uses 16/60/0.8 USD per million input/output/cache-read tokens."
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "url": "https://api.openai.com/v1/responses",
+      "provider": "openai",
+      "input_token_cost": 2,
+      "output_token_cost": 10,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.1,
+      "model_info": {
+        "context_window": "1050000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "General coding and agent workflows. Above 272000 input tokens, the whole request uses 4/15/0.2 USD per million input/output/cache-read tokens."
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "url": "https://api.openai.com/v1/responses",
+      "provider": "openai",
+      "input_token_cost": 1,
+      "output_token_cost": 5,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.05,
+      "model_info": {
+        "context_window": "1050000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "Visual reasoning, computer use and writing. Above 272000 input tokens, the whole request uses 2/7.5/0.1 USD per million input/output/cache-read tokens."
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "url": "https://api.openai.com/v1/responses",
+      "provider": "openai",
+      "input_token_cost": 0.1,
+      "output_token_cost": 0.5,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.01,
+      "model_info": {
+        "context_window": "1050000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "High-volume focused tasks. Above 272000 input tokens, the whole request uses 0.2/0.75/0.02 USD per million input/output/cache-read tokens."
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "url": "https://api.openai.com/v1/responses",
+      "provider": "openai",
+      "input_token_cost": 2,
+      "output_token_cost": 10,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.1,
+      "model_info": {
+        "context_window": "1050000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "Complex coding, computer use and professional work. Above 272000 input tokens, the whole request uses 4/15/0.2 USD per million input/output/cache-read tokens."
+    },
+    {
+      "id": "gemini-4-carbon",
+      "name": "Gemini Carbon",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "provider": "gemini",
+      "input_token_cost": 4,
+      "output_token_cost": 20,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": false
+        },
+        "video": {
+          "input": true,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.2,
+      "model_info": {
+        "context_window": "1048576",
+        "max_output_tokens": "1048576"
+      },
+      "creator_name": "Google",
+      "modified_by": "",
+      "description": "Complex reasoning and software engineering. Shared context. Default output limit is 65536. Extended output requires long decode."
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini Neon",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "provider": "gemini",
+      "input_token_cost": 3,
+      "output_token_cost": 15,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": false
+        },
+        "video": {
+          "input": true,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.15,
+      "model_info": {
+        "context_window": "1048576",
+        "max_output_tokens": "1048576"
+      },
+      "creator_name": "Google",
+      "modified_by": "",
+      "description": "Fast reasoning for coding and knowledge work. Shared context. Default output limit is 65536. Extended output requires long decode."
+    },
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "provider": "gemini",
+      "input_token_cost": 1.5,
+      "output_token_cost": 7.5,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": false
+        },
+        "video": {
+          "input": true,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.075,
+      "model_info": {
+        "context_window": "1048576",
+        "max_output_tokens": "1048576"
+      },
+      "creator_name": "Google",
+      "modified_by": "",
+      "description": "High-volume agent and everyday tasks. Shared context. Default output limit is 65536. Extended output requires long decode."
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini Hydrogen",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "provider": "gemini",
+      "input_token_cost": 1.5,
+      "output_token_cost": 7.5,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": false
+        },
+        "video": {
+          "input": true,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.075,
+      "model_info": {
+        "context_window": "1048576",
+        "max_output_tokens": "1048576"
+      },
+      "creator_name": "Google",
+      "modified_by": "",
+      "description": "Everyday coding and agent tasks. Shared context. Default output limit is 65536. Extended output requires long decode."
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "provider": "gemini",
+      "input_token_cost": 0.75,
+      "output_token_cost": 3.75,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": false
+        },
+        "video": {
+          "input": true,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.075,
+      "model_info": {
+        "context_window": "1048576",
+        "max_output_tokens": "65536"
+      },
+      "creator_name": "Google",
+      "modified_by": "",
+      "description": "Coding and autonomous agents. Rates through 2026-12-31. From 2027-01-01 use 1.50/7.50/0.15 USD per million input/output/cache-read tokens."
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "name": "Gemini 3.6 Flash",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "provider": "gemini",
+      "input_token_cost": 0.75,
+      "output_token_cost": 3.75,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": false
+        },
+        "video": {
+          "input": true,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.075,
+      "model_info": {
+        "context_window": "1048576",
+        "max_output_tokens": "65536"
+      },
+      "creator_name": "Google",
+      "modified_by": "",
+      "description": "General multimodal tasks. Rates through 2026-12-31. From 2027-01-01 use 1.50/7.50/0.15 USD per million input/output/cache-read tokens."
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "provider": "gemini",
+      "input_token_cost": 0.3,
+      "output_token_cost": 2.5,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": false
+        },
+        "video": {
+          "input": true,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.03,
+      "model_info": {
+        "context_window": "1048576",
+        "max_output_tokens": "65536"
+      },
+      "creator_name": "Google",
+      "modified_by": "",
+      "description": "High-throughput multimodal tasks."
+    },
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "url": "https://api.anthropic.com/v1/messages",
+      "provider": "claude",
+      "input_token_cost": 8,
+      "output_token_cost": 40,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.2,
+      "model_info": {
+        "context_window": "1000000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "Anthropic",
+      "modified_by": "",
+      "description": "Advanced reasoning and multi-step agent tasks."
+    },
+    {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "url": "https://api.anthropic.com/v1/messages",
+      "provider": "claude",
+      "input_token_cost": 4,
+      "output_token_cost": 20,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.2,
+      "model_info": {
+        "context_window": "1000000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "Anthropic",
+      "modified_by": "",
+      "description": "Long-running coding and knowledge work."
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "url": "https://api.anthropic.com/v1/messages",
+      "provider": "claude",
+      "input_token_cost": 2,
+      "output_token_cost": 10,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.1,
+      "model_info": {
+        "context_window": "1000000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "Anthropic",
+      "modified_by": "",
+      "description": "Coding, analysis and interactive agents."
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "url": "https://api.anthropic.com/v1/messages",
+      "provider": "claude",
+      "input_token_cost": 0.1,
+      "output_token_cost": 0.5,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.01,
+      "model_info": {
+        "context_window": "1000000",
+        "max_output_tokens": "128000"
+      },
+      "creator_name": "Anthropic",
+      "modified_by": "",
+      "description": "Fast extraction and routing. Above 100000 prompt tokens use 0.50/2.50/0.05 USD per million input/output/cache-read tokens."
+    },
+    {
+      "id": "gpt-realtime-2.1",
+      "name": "GPT-Realtime-2.1",
+      "url": "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1",
+      "provider": "openai",
+      "input_token_cost": 32,
+      "output_token_cost": 64,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": true
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": true,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.4,
+      "model_info": {
+        "context_window": "128000",
+        "max_output_tokens": "32000"
+      },
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "Voice agent. Prices are for audio. Text input/output/cache read costs 4/24/0.40 and image input/cache read costs 5/0.50 USD per million tokens."
+    },
+    {
+      "id": "gpt-realtime-2.1-mini",
+      "name": "GPT-Realtime-2.1 mini",
+      "url": "wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini",
+      "provider": "openai",
+      "input_token_cost": 10,
+      "output_token_cost": 20,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": true
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": true,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.3,
+      "model_info": {
+        "context_window": "128000",
+        "max_output_tokens": "32000"
+      },
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "Voice agent. Prices are for audio. Text input/output/cache read costs 0.60/2.40/0.06 and image input/cache read costs 0.80/0.08 USD per million tokens."
+    },
+    {
+      "id": "gemini-live-1",
+      "name": "Gemini Live 1",
+      "url": "wss://generativelanguage.googleapis.com/v1beta/interactions/live",
+      "provider": "gemini",
+      "input_token_cost": 3,
+      "output_token_cost": 12,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": true,
+          "output": true
+        },
+        "video": {
+          "input": true,
+          "output": false
+        },
+        "image": {
+          "input": true,
+          "output": false
+        },
+        "realtime": true,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0.15,
+      "model_info": {
+        "context_window": "131072",
+        "max_output_tokens": "65536"
+      },
+      "creator_name": "Google",
+      "modified_by": "",
+      "description": "Live audio with transcripts. Set store=false. Prices are for audio. Text input/output/cache read costs 0.75/4.50/0.0375 and image or video input/cache read costs 1/0.05 USD per million tokens."
+    },
+    {
+      "id": "text-embedding-3-small",
+      "name": "Text Embedding 3 Small",
+      "url": "https://api.openai.com/v1/embeddings",
+      "provider": "openai",
+      "input_token_cost": 0.02,
+      "output_token_cost": 0,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": true,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": false
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": false
+      },
+      "cached_token_cost": 0,
+      "model_info": {},
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "Text to vectors for semantic retrieval. Input billing only. Output and cache charges do not apply."
+    },
+    {
+      "id": "text-embedding-3-large",
+      "name": "Text Embedding 3 Large",
+      "url": "https://api.openai.com/v1/embeddings",
+      "provider": "openai",
+      "input_token_cost": 0.13,
+      "output_token_cost": 0,
+      "is_downloadable": false,
+      "status": 0,
+      "is_embedding_model": true,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": false
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": false
+      },
+      "cached_token_cost": 0,
+      "model_info": {},
+      "creator_name": "OpenAI",
+      "modified_by": "",
+      "description": "Text to vectors for semantic retrieval. Input billing only. Output and cache charges do not apply."
+    },
+    {
+      "id": "Qwen3-0.6B-Q8_0",
+      "name": "Qwen3 0.6B",
+      "url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf",
+      "provider": "local",
+      "input_token_cost": 0,
+      "output_token_cost": 0,
+      "is_downloadable": true,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0,
+      "model_info": {
+        "download_size": "639 MB",
+        "homepage_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+        "quantization": "Q8_0"
+      },
+      "creator_name": "Alibaba Cloud",
+      "modified_by": "",
+      "description": "Local text generation. Tool use requires a compatible runtime and chat template."
+    },
+    {
+      "id": "Qwen3-4B-Q4_K_M",
+      "name": "Qwen3 4B",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
+      "provider": "local",
+      "input_token_cost": 0,
+      "output_token_cost": 0,
+      "is_downloadable": true,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0,
+      "model_info": {
+        "download_size": "2.5 GB",
+        "homepage_url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF",
+        "quantization": "Q4_K_M"
+      },
+      "creator_name": "Alibaba Cloud",
+      "modified_by": "",
+      "description": "Local text generation. Tool use requires a compatible runtime and chat template."
+    },
+    {
+      "id": "Qwen3-8B-Q4_K_M",
+      "name": "Qwen3 8B",
+      "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf",
+      "provider": "local",
+      "input_token_cost": 0,
+      "output_token_cost": 0,
+      "is_downloadable": true,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0,
+      "model_info": {
+        "download_size": "5.03 GB",
+        "homepage_url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+        "quantization": "Q4_K_M"
+      },
+      "creator_name": "Alibaba Cloud",
+      "modified_by": "",
+      "description": "Local text generation. Tool use requires a compatible runtime and chat template."
+    },
+    {
+      "id": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+      "name": "Qwen3 Coder 30B A3B Instruct",
+      "url": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/resolve/main/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+      "provider": "local",
+      "input_token_cost": 0,
+      "output_token_cost": 0,
+      "is_downloadable": true,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0,
+      "model_info": {
+        "download_size": "18.6 GB",
+        "homepage_url": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+        "quantization": "Q4_K_M"
+      },
+      "creator_name": "Alibaba Cloud",
+      "modified_by": "Unsloth",
+      "description": "Local code generation. Tool use requires a compatible runtime and chat template."
+    },
+    {
+      "id": "gemma-4-E2B-it-Q8_0",
+      "name": "Gemma 4 E2B IT",
+      "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q8_0.gguf",
+      "provider": "local",
+      "input_token_cost": 0,
+      "output_token_cost": 0,
+      "is_downloadable": true,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0,
+      "model_info": {
+        "download_size": "4.97 GB",
+        "homepage_url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF",
+        "quantization": "Q8_0"
+      },
+      "creator_name": "Google",
+      "modified_by": "ggml-org",
+      "description": "Text-only GGUF. Multimodal input requires a separate projector. Tool use requires a compatible runtime and chat template."
+    },
+    {
+      "id": "gemma-4-E4B-it-Q8_0",
+      "name": "Gemma 4 E4B IT",
+      "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/main/gemma-4-E4B-it-Q8_0.gguf",
+      "provider": "local",
+      "input_token_cost": 0,
+      "output_token_cost": 0,
+      "is_downloadable": true,
+      "status": 0,
+      "is_embedding_model": false,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": true
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": true
+      },
+      "cached_token_cost": 0,
+      "model_info": {
+        "download_size": "8.03 GB",
+        "homepage_url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+        "quantization": "Q8_0"
+      },
+      "creator_name": "Google",
+      "modified_by": "ggml-org",
+      "description": "Text-only GGUF. Multimodal input requires a separate projector. Tool use requires a compatible runtime and chat template."
+    },
+    {
+      "id": "Qwen3-Embedding-0.6B-Q8_0",
+      "name": "Qwen3 Embedding 0.6B",
+      "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf",
+      "provider": "local",
+      "input_token_cost": 0,
+      "output_token_cost": 0,
+      "is_downloadable": true,
+      "status": 0,
+      "is_embedding_model": true,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": false
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": false
+      },
+      "cached_token_cost": 0,
+      "model_info": {
+        "download_size": "639 MB",
+        "homepage_url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF",
+        "quantization": "Q8_0"
+      },
+      "creator_name": "Alibaba Cloud",
+      "modified_by": "",
+      "description": "Local text embeddings for semantic search."
+    },
+    {
+      "id": "embeddinggemma-300M-Q8_0",
+      "name": "EmbeddingGemma 300M",
+      "url": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF/resolve/main/embeddinggemma-300M-Q8_0.gguf",
+      "provider": "local",
+      "input_token_cost": 0,
+      "output_token_cost": 0,
+      "is_downloadable": true,
+      "status": 0,
+      "is_embedding_model": true,
+      "capabilities": {
+        "text": {
+          "input": true,
+          "output": false
+        },
+        "audio": {
+          "input": false,
+          "output": false
+        },
+        "video": {
+          "input": false,
+          "output": false
+        },
+        "image": {
+          "input": false,
+          "output": false
+        },
+        "realtime": false,
+        "support_tool_calling": false
+      },
+      "cached_token_cost": 0,
+      "model_info": {
+        "download_size": "334 MB",
+        "homepage_url": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF",
+        "quantization": "Q8_0"
+      },
+      "creator_name": "Google",
+      "modified_by": "ggml-org",
+      "description": "Local text embeddings for semantic search."
+    }
+  ]
+}

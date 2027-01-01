@@ -18,6 +18,7 @@ import {
   $webSearchCost,
   $webSearchKey,
   SetSetting,
+  UpdateModelsList,
 } from "@/store/setting";
 import { toast } from "sonner";
 
@@ -36,6 +37,19 @@ const Settings = () => {
   const [isSavingWebSearch, setIsSavingWebSearch] = useState(false);
   const [isSavingAgenticSettings, setIsSavingAgenticSettings] = useState(false);
   const [isSavingCloudflareScrape, setIsSavingCloudflareScrape] = useState(false);
+
+  const [isSyncingModels, setIsSyncingModels] = useState(false);
+
+  const handleSyncModels = async () => {
+    setIsSyncingModels(true);
+    try {
+      await UpdateModelsList();
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSyncingModels(false);
+    }
+  };
 
   const saveWebSearchSettings = async () => {
     setIsSavingWebSearch(true);
@@ -125,6 +139,22 @@ const Settings = () => {
                     <option value="dark">Dark</option>
                   </select>
                 </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardContent>
+              <div className="flex items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <Label className="text-base">Models List</Label>
+                  <p className="text-sm text-muted-foreground">
+                    Fetch the latest hosted models catalog and update your local models list.
+                  </p>
+                </div>
+                <Button onClick={handleSyncModels} disabled={isSyncingModels}>
+                  {isSyncingModels ? "Syncing..." : "Sync Models List"}
+                </Button>
               </div>
             </CardContent>
           </Card>

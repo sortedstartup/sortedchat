@@ -65,7 +65,7 @@ jobs:
             runner: ubuntu-latest
           - os: linux
             arch: arm64
-            runner: ubuntu-latest
+            runner: ubuntu-24.04-arm
           - os: windows
             arch: amd64
             runner: ubuntu-latest
@@ -138,82 +138,12 @@ jobs:
 
           echo "Dependencies built in $DEPS_DIR"
 
-      - name: Restore APT caches
-        if: matrix.os == 'linux' && matrix.arch == 'amd64'
-        uses: actions/cache@v4
-        with:
-          path: |
-            /var/cache/apt/archives/*.deb
-            /var/lib/apt/lists/*
-          key: apt-${{ runner.os }}-${{ hashFiles('.github/workflows/apt-amd64-packages.txt') }}
-
-      - name: Install Linux dependencies (AMD64)
-        if: matrix.os == 'linux' && matrix.arch == 'amd64'
+      - name: Install Linux dependencies
+        if: matrix.os == 'linux'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y  $(cat .github/workflows/apt-amd64-packages.txt)
-
-      - name: Restore APT caches
-        if: matrix.os == 'linux' && matrix.arch == 'arm64'
-        uses: actions/cache@v4
-        with:
-          path: |
-            /var/cache/apt/archives/*.deb
-            /var/lib/apt/lists/*
-          key: apt-${{ runner.os }}-${{ hashFiles('.github/workflows/apt-arm64-packages.txt') }}
-
-        # --- APT pinning: arm64 -> ports.ubuntu.com, amd64 -> normal mirrors ---
-      - name: Pin apt architectures (cleanly)
-        if: matrix.os == 'linux' && matrix.arch == 'arm64'
-        run: |
-          set -euo pipefail
-          sudo dpkg --add-architecture arm64
-
-          # arm64 from ports
-          sudo tee /etc/apt/sources.list.d/ubuntu-arm64.sources >/dev/null <<'EOF'
-          Types: deb
-          URIs: http://ports.ubuntu.com/ubuntu-ports
-          Suites: noble noble-updates noble-backports noble-security
-          Components: main restricted universe multiverse
-          Architectures: arm64
-          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-          EOF
-
-          # amd64 from standard mirrors
-          sudo tee /etc/apt/sources.list.d/ubuntu-amd64.sources >/dev/null <<'EOF'
-          Types: deb
-          URIs: http://azure.archive.ubuntu.com/ubuntu
-          Suites: noble noble-updates noble-backports
-          Components: main restricted universe multiverse
-          Architectures: amd64
-          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-          EOF
-
-          sudo tee /etc/apt/sources.list.d/ubuntu-amd64-security.sources >/dev/null <<'EOF'
-          Types: deb
-          URIs: http://security.ubuntu.com/ubuntu
-          Suites: noble-security
-          Components: main restricted universe multiverse
-          Architectures: amd64
-          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-          EOF
-
-          # Disable default Ubuntu sources that still query all architectures
-          sudo mv /etc/apt/sources.list /etc/apt/sources.list.disabled 2>/dev/null || true
-          [ -f /etc/apt/sources.list.d/ubuntu.sources ] && sudo mv /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources.disabled || true
-
           sudo apt-get update -o Acquire::Retries=3
-
-      - name: Setup ARM64 cross-compilation environment
-        if: matrix.os == 'linux' && matrix.arch == 'arm64'
-        run: |
-          sudo apt-get update
-          sudo apt-get update
-
-          # Install ARM64 dependencies from package list
-          sudo apt-get install -y $(cat .github/workflows/apt-arm64-packages.txt)
-          # Install ARM64 dependencies from package list
-          sudo apt-get install -y $(cat .github/workflows/apt-arm64-packages.txt)
+          sudo apt-get install -y build-essential libgtk-3-dev libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev librsvg2-dev pkg-config libopus-dev libopusfile-dev
 
       - name: Install macOS dependencies
         if: matrix.os == 'darwin'
@@ -271,13 +201,6 @@ jobs:
           fi
 
           if [ "${{ matrix.os }}" = "linux" ]; then
-            if [ "${{ matrix.arch }}" = "arm64" ]; then
-               export CC=aarch64-linux-gnu-gcc
-               export CXX=aarch64-linux-gnu-g++
-               export PKG_CONFIG_PATH=/usr/lib/aarch64-linux-gnu/pkgconfig:/usr/share/pkgconfig
-               export CGO_CFLAGS="$CGO_CFLAGS -I/usr/include/aarch64-linux-gnu"
-               export CGO_LDFLAGS="-L/usr/lib/aarch64-linux-gnu"
-            fi
             # Linux: Full static linking for Server
             export SERVER_LDFLAGS="-extldflags \"-static $LIBS\""
             # Linux App: Static link opus/ogg, Dynamic link system libs (GTK, WebKit, Math)

@@ -953,7 +953,10 @@ func (p *PostgresDAO) GetModelCatalogVersion() (*ModelCatalogVersion, error) {
 		SELECT json_schema_version, model_revision_version
 		FROM shared_models_metadata
 		WHERE COALESCE(model_revision_version, '') <> '' OR COALESCE(json_schema_version, '') <> ''
-		ORDER BY model_revision_version DESC, id ASC
+		ORDER BY
+			substring(model_revision_version FROM '^[0-9]+')::numeric DESC NULLS LAST,
+			substring(model_revision_version FROM '[.]([0-9]+)$')::numeric DESC NULLS LAST,
+			id ASC
 		LIMIT 1
 	`)
 	if err != nil {

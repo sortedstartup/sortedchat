@@ -338,3 +338,22 @@ func TestUpsertHostedModelsRollsBackOnFailure(t *testing.T) {
 	}
 	checkCount(2)
 }
+
+func TestGetModelCatalogVersionNumericOrder(t *testing.T) {
+	d := SetupSQLiteInMemoryTestDB(t)
+	defer d.db.Close()
+	for _, revision := range []string{"20260521.99", "20260522.2", "20260522.10"} {
+		models := []HostedModel{{ID: revision, Name: revision}}
+		version := ModelCatalogVersion{JSONSchemaVersion: "1", ModelRevisionVersion: revision}
+		if err := d.UpsertHostedModels(t.Context(), models, version); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := d.GetModelCatalogVersion()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got == nil || got.ModelRevisionVersion != "20260522.10" {
+		t.Fatalf("got %+v, want revision 20260522.10", got)
+	}
+}

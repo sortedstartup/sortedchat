@@ -773,7 +773,10 @@ func (s *SQLiteDAO) GetModelCatalogVersion() (*ModelCatalogVersion, error) {
 		SELECT json_schema_version, model_revision_version
 		FROM shared_models_metadata
 		WHERE COALESCE(model_revision_version, '') <> '' OR COALESCE(json_schema_version, '') <> ''
-		ORDER BY model_revision_version DESC, id ASC
+		ORDER BY
+			CAST(model_revision_version AS INTEGER) DESC,
+			CAST(substr(model_revision_version, nullif(instr(model_revision_version, '.'), 0) + 1) AS INTEGER) DESC,
+			id ASC
 		LIMIT 1
 	`)
 	if err != nil {
